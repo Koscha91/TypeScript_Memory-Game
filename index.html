@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="de">
+    <head>
+        <meta charset="UTF-8" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Memory card - game</title>
+    </head>
+    <body class="pt-5">
+        <template id="item-template">
+            <button class="item card">
+                <img src="" alt="" class="img-fluid" />
+            </button>
+        </template>
+
+        <div class="container">
+            <form id="game-config-form" class="d-flex gap-3 align-items-end">
+                <div class="flex-grow-1">
+                    <label for="card-pairs" class="form-label fw-semibold">
+                        Anzahl der Paare
+                        <small class="text-body-secondary fw-normal"
+                            >(2–6)</small
+                        >
+                    </label>
+                    <input
+                        type="number"
+                        class="form-control"
+                        name="card-pairs"
+                        id="card-pairs"
+                        min="2"
+                        max="6"                        
+                        required />
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    Spiel erstellen
+                </button>
+            </form>
+
+            <div
+                id="game-info"
+                class="d-none d-flex justify-content-between align-items-center mb-3">
+                <div class="d-flex gap-4 fw-semibold">
+                    <div>
+                        Versuche:
+                        <span
+                            id="try-count"
+                            class="badge rounded-pill text-bg-dark fs-6"
+                            >0</span
+                        >
+                    </div>
+
+                    <div
+                        class="d-flex align-items-center gap-1"
+                        title="Spielzeit">
+                        <!-- Stoppuhr-Icon (Bootstrap Icons) -->
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            fill="currentColor"
+                            viewBox="0 0 16 16"
+                            aria-hidden="true">
+                            <path
+                                d="M8.5 5.6a.5.5 0 1 0-1 0v2.9h-3a.5.5 0 0 0 0 1H8a.5.5 0 0 0 .5-.5z" />
+                            <path
+                                d="M6.5 1A.5.5 0 0 1 7 .5h2a.5.5 0 0 1 0 1v.57c1.36.196 2.594.78 3.584 1.64l.012-.013.354-.354-.354-.353a.5.5 0 0 1 .707-.708l1.414 1.415a.5.5 0 1 1-.707.707l-.353-.354-.354.354-.013.012A7 7 0 1 1 7 2.071V1.5a.5.5 0 0 1-.5-.5M8 3a6 6 0 1 0 .001 12A6 6 0 0 0 8 3" />
+                        </svg>
+                        <span
+                            id="time"
+                            class="badge rounded-pill text-bg-dark fs-6"
+                            >0:00</span
+                        >
+                    </div>
+                </div>
+
+                <button class="btn btn-outline-danger" id="end-game">
+                    Spiel beenden
+                </button>
+            </div>
+
+            <div id="game" class="d-none"></div>
+        </div>
+
+        <script type="module" src="/src/main.ts"></script>
+    </body>
+</html>

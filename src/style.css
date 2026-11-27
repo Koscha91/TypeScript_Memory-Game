@@ -1,0 +1,95 @@
+/* Gemeinsame Panel-Optik für Formular und Info-Leiste */
+#game-config-form,
+#game-info {
+    max-width: 600px;
+    margin-inline: auto;
+    padding: 10px 20px;
+    background-color: #f3ead8;
+    border: 1px solid #e0d3b8;
+    border-radius: 12px;
+}
+
+#game-config-form {
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+#game {
+    --game-columns: 2;
+
+    &[data-pairs='3'],
+    &[data-pairs='4'] {
+        --game-columns: 3;
+    }
+
+    &[data-pairs='5'],
+    &[data-pairs='6'] {
+        --game-columns: 4;
+    }
+
+    display: grid;
+    grid-template-columns: repeat(var(--game-columns), 1fr);
+    gap: 10px;
+
+    max-width: 600px;
+    margin-inline: auto;
+    padding: 20px;
+    background-color: #f3ead8;
+    border: 1px solid #e0d3b8;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    perspective: 800px;
+
+    .item {
+        position: relative;
+        aspect-ratio: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: blanchedalmond;
+        border-radius: 8px;
+        cursor: pointer;
+        transform-style: preserve-3d;
+        transition:
+            transform 0.5s,
+            background-color 0.5s,
+            box-shadow 0.3s,
+            opacity 0.5s;
+        transform: rotateY(0deg);
+
+        /* Vorderseite: ? */
+        &::after {
+            content: '?';
+            position: absolute;
+            font-size: 3rem;
+            font-weight: bold;
+            color: saddlebrown;
+            backface-visibility: hidden;
+        }
+
+        /* Rückseite: Bild, vorab um 180° gedreht */
+        img {
+            height: 40%;
+            transform: rotateY(180deg);
+            backface-visibility: hidden;
+        }
+
+        /* Anheben statt Skalieren: Skalieren im 3D-Kontext macht Text unscharf */
+        &:hover {
+            transform: translateY(-3px) rotateY(0deg);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        &.selected {
+            transform: rotateY(180deg);
+            box-shadow: none;
+            background-color: burlywood;
+            cursor: default;
+        }
+
+        &.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+    }
+}
