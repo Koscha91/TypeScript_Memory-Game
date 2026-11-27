@@ -61,7 +61,7 @@ gameConfigFormEl.addEventListener('submit', (event) => {
                         endGameConfigHandler();
 
                         alert(
-                            `Gewonnen!!! ${tryCount} Versuchen in ${formatTime(totalSeconds)}!`,
+                            `Gewonnen!!! ${tryCount} Versuche in ${formatTime(totalSeconds)}!`,
                         );
                     },
                 },
