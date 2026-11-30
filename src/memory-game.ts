@@ -8,18 +8,7 @@ export class MemoryGame {
     private hostEl: HTMLDivElement;
     private templateEl: HTMLTemplateElement;
     private pairsCount: number;
-    private readonly cardSvgs: string[] = [
-        'christmas-tree.svg',
-        'christmas-gift.svg',
-        'christmas-bell.svg',
-        'christmas-bauble.svg',
-        'christmas-snowman.svg',
-        'christmas-snowflake.svg',
-        'christmas-star.svg',
-        'christmas-candle.svg',
-        'christmas-candy-cane.svg',
-        'christmas-gingerbread.svg',
-    ];
+    private readonly cardSvgs: string[];
     private locked = false;
     private tryCount: number = 0;
     private callbacks: MemoryGameCallbacks;
@@ -33,8 +22,11 @@ export class MemoryGame {
         hostEl: HTMLDivElement,
         templateEl: HTMLTemplateElement,
         pairsCount: number,
+        cardSvgs: string[],
         callbacks: MemoryGameCallbacks,
     ) {
+        this.cardSvgs = cardSvgs;
+
         if (pairsCount > this.cardSvgs.length) {
             throw new Error('not enough svgs available');
         }

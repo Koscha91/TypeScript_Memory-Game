@@ -14,7 +14,7 @@
         </template>
 
         <div class="container">
-            <form id="game-config-form" class="d-flex gap-3 align-items-end">
+            <form id="game-config-form" class="d-flex flex-wrap gap-3 align-items-end">
                 <div class="flex-grow-1">
                     <label for="card-pairs" class="form-label fw-semibold">
                         Anzahl der Paare
@@ -31,9 +31,30 @@
                         max="10"                        
                         required />
                 </div>
+                <div>
+                    <label for="theme" class="form-label fw-semibold"
+                        >Thema</label
+                    >
+                    <select id="theme" class="form-select" autocomplete="off">
+                        <option value="spooky" selected>Grusel</option>
+                        <option value="christmas">Weihnachten</option>
+                        <option value="food">Lebensmittel</option>
+                        <option value="monster">Monster</option>
+                    </select>
+                </div>
                 <button type="submit" class="btn btn-primary">
                     Spiel erstellen
                 </button>
+                <div class="form-check w-100 mb-0">
+                    <input
+                        type="checkbox"
+                        class="form-check-input"
+                        id="giant-figures"
+                        autocomplete="off" />
+                    <label for="giant-figures" class="form-check-label">
+                        Riesige Figuren während des Spiels
+                    </label>
+                </div>
             </form>
 
             <div

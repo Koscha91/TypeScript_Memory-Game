@@ -11,13 +11,13 @@ type Light = { x: number; y: number; radius: number; color: string; phase: numbe
 const LIGHT_COLORS = ['#ff5252', '#ffd54f', '#69f0ae', '#4fc3f7'];
 const TAU = Math.PI * 2;
 
-/** Zeichnet eine winterliche Szene mit Schnee und Lichtern hinter das Spiel. */
-export function startChristmasBackground(): void {
+/** Zeichnet eine winterliche Szene mit Schnee und Lichtern. Gibt eine Funktion zum Entfernen zurück. */
+export function startChristmasBackground(): () => void {
     const canvas = document.createElement('canvas');
     const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+    if (!ctx) return () => {};
 
-    canvas.id = 'christmas-background';
+    canvas.className = 'theme-background';
     canvas.setAttribute('aria-hidden', 'true');
     document.body.prepend(canvas);
 
@@ -25,6 +25,9 @@ export function startChristmasBackground(): void {
     const scene = document.createElement('canvas');
     const sceneCtx = scene.getContext('2d')!;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const listeners = new AbortController();
+    const { signal } = listeners;
 
     let width = 0;
     let height = 0;
@@ -213,9 +216,15 @@ export function startChristmasBackground(): void {
     window.addEventListener('resize', () => {
         resize();
         draw(lastTime / 1000, 0);
-    });
-    reducedMotion.addEventListener('change', updateMotion);
+    }, { signal });
+    reducedMotion.addEventListener('change', updateMotion, { signal });
 
     resize();
     updateMotion();
+
+    return () => {
+        listeners.abort();
+        cancelAnimationFrame(frameId);
+        canvas.remove();
+    };
 }

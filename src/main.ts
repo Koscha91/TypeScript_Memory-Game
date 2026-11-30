@@ -1,9 +1,8 @@
 import './style.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
+import {startGiantFigures} from './giant-figures';
 import {MemoryGame} from './memory-game';
-import {startChristmasBackground} from './christmas-background';
-
-startChristmasBackground();
+import {applyTheme, themes, type ThemeName} from './themes';
 
 const gameConfigFormEl = document.getElementById(
     'game-config-form',
@@ -16,12 +15,30 @@ const gameContainer = document.getElementById('game') as HTMLDivElement;
 const tryCountEl = document.getElementById('try-count') as HTMLSpanElement;
 const timeEl = document.getElementById('time') as HTMLElement;
 
+const themeEl = document.getElementById('theme') as HTMLSelectElement;
+
+applyTheme(themeEl.value as ThemeName);
+themeEl.addEventListener('change', () => {
+    applyTheme(themeEl.value as ThemeName);
+});
+
+const giantFiguresEl = document.getElementById(
+    'giant-figures',
+) as HTMLInputElement;
+
+let stopGiantFigures: (() => void) | undefined;
 let memoryGameInz: MemoryGame | null = null;
 
 function startGameConfigHandler(): void {
     gameConfigFormEl.classList.add('d-none');
     gameContainer.classList.remove('d-none');
     gameInfoEl.classList.remove('d-none');
+
+    if (giantFiguresEl.checked) {
+        stopGiantFigures = startGiantFigures(
+            themes[themeEl.value as ThemeName].cardSvgs,
+        );
+    }
 }
 
 function endGameConfigHandler(): void {
@@ -31,6 +48,8 @@ function endGameConfigHandler(): void {
     tryCountEl.textContent = '0';
     timeEl.textContent = '0:00';
 
+    stopGiantFigures?.();
+    stopGiantFigures = undefined;
     memoryGameInz?.destroyGame();
     memoryGameInz = null;
 }
@@ -53,6 +72,7 @@ gameConfigFormEl.addEventListener('submit', (event) => {
                 gameContainer,
                 templateEl,
                 +cardPairNumber,
+                themes[themeEl.value as ThemeName].cardSvgs,
                 {
                     onTry: (count) => {
                         tryCountEl.textContent = String(count);

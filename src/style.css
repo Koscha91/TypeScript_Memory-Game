@@ -1,11 +1,88 @@
+:root {
+    --panel-bg: #f3ead8;
+    --panel-border: #e0d3b8;
+    --card-bg: blanchedalmond;
+    --card-mark: saddlebrown;
+    --card-selected: burlywood;
+}
+
+/* Grusel-Farben */
+:root[data-theme='spooky'] {
+    --panel-bg: #1d1030;
+    --panel-border: #7b3fb5;
+    --card-bg: #3a1d5c;
+    --card-mark: #ff9d2e;
+    --card-selected: #160d24;
+
+    /* Zähler und Zeit */
+    --bs-dark-rgb: 94, 42, 140;
+
+    .btn-primary {
+        --bs-btn-color: #1b0b00;
+        --bs-btn-bg: #ff8c1a;
+        --bs-btn-border-color: #ff8c1a;
+        --bs-btn-hover-color: #1b0b00;
+        --bs-btn-hover-bg: #ffa64d;
+        --bs-btn-hover-border-color: #ffa64d;
+        --bs-btn-active-color: #1b0b00;
+        --bs-btn-active-bg: #e67300;
+        --bs-btn-active-border-color: #e67300;
+    }
+}
+
+/* Lebensmittel-Farben */
+:root[data-theme='food'] {
+    --panel-bg: #fff8e1;
+    --panel-border: #7cb342;
+    --card-bg: #dcedc8;
+    --card-mark: #33691e;
+    --card-selected: #ffffff;
+
+    /* Zähler und Zeit */
+    --bs-dark-rgb: 51, 105, 30;
+
+    .btn-primary {
+        --bs-btn-bg: #33691e;
+        --bs-btn-border-color: #33691e;
+        --bs-btn-hover-bg: #27520f;
+        --bs-btn-hover-border-color: #27520f;
+        --bs-btn-active-bg: #1b3a0a;
+        --bs-btn-active-border-color: #1b3a0a;
+    }
+}
+
+/* Monster-Farben */
+:root[data-theme='monster'] {
+    --panel-bg: #14324a;
+    --panel-border: #8bdc3c;
+    --card-bg: #245b78;
+    --card-mark: #b9ff5c;
+    --card-selected: #f3ffd9;
+
+    /* Zähler und Zeit */
+    --bs-dark-rgb: 10, 94, 99;
+
+    .btn-primary {
+        --bs-btn-color: #10240a;
+        --bs-btn-bg: #8bdc3c;
+        --bs-btn-border-color: #8bdc3c;
+        --bs-btn-hover-color: #10240a;
+        --bs-btn-hover-bg: #a6ee5e;
+        --bs-btn-hover-border-color: #a6ee5e;
+        --bs-btn-active-color: #10240a;
+        --bs-btn-active-bg: #70bd28;
+        --bs-btn-active-border-color: #70bd28;
+    }
+}
+
 /* Gemeinsame Panel-Optik für Formular und Info-Leiste */
 #game-config-form,
 #game-info {
     max-width: 600px;
     margin-inline: auto;
     padding: 10px 20px;
-    background-color: #f3ead8;
-    border: 1px solid #e0d3b8;
+    background-color: var(--panel-bg);
+    border: 1px solid var(--panel-border);
     border-radius: 12px;
 }
 
@@ -17,11 +94,11 @@
 #game {
     --game-columns: 2;
 
-    &[data-pairs='3'],
-    &[data-pairs='4'] {
+    &[data-pairs='3'] {
         --game-columns: 3;
     }
 
+    &[data-pairs='4'],
     &[data-pairs='5'],
     &[data-pairs='6'] {
         --game-columns: 4;
@@ -41,8 +118,8 @@
     max-width: 600px;
     margin-inline: auto;
     padding: 20px;
-    background-color: #f3ead8;
-    border: 1px solid #e0d3b8;
+    background-color: var(--panel-bg);
+    border: 1px solid var(--panel-border);
     border-radius: 12px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     perspective: 800px;
@@ -53,7 +130,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        background-color: blanchedalmond;
+        background-color: var(--card-bg);
         border-radius: 8px;
         cursor: pointer;
         transform-style: preserve-3d;
@@ -70,7 +147,7 @@
             position: absolute;
             font-size: 3rem;
             font-weight: bold;
-            color: saddlebrown;
+            color: var(--card-mark);
             backface-visibility: hidden;
         }
 
@@ -90,7 +167,7 @@
         &.selected {
             transform: rotateY(180deg);
             box-shadow: none;
-            background-color: burlywood;
+            background-color: var(--card-selected);
             cursor: default;
         }
 
@@ -101,12 +178,34 @@
     }
 }
 
-/* Weihnachtlicher Hintergrund, liegt hinter dem Spiel */
-#christmas-background {
+/* Animierter Hintergrund, liegt hinter dem Spiel */
+.theme-background {
     position: fixed;
     inset: 0;
     z-index: -1;
     width: 100%;
     height: 100%;
     pointer-events: none;
+}
+
+/* Riesige Figuren laufen vor dem Spiel, fangen aber keine Klicks ab */
+.giant-figures {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    overflow: hidden;
+    pointer-events: none;
+
+    img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        max-width: none;
+        transform-origin: 50% 100%;
+    }
+}
+
+/* Über dem Hintergrund, aber hinter dem Spielfeld */
+.giant-figures-behind {
+    z-index: -1;
 }
