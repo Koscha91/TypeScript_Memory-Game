@@ -92,7 +92,7 @@
 }
 
 #game {
-    --game-columns: 2;
+    --game-columns: 4;
 
     &[data-pairs='3'] {
         --game-columns: 3;
