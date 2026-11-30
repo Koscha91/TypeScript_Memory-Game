@@ -1,6 +1,9 @@
 import './style.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import {MemoryGame} from './memory-game';
+import {startChristmasBackground} from './christmas-background';
+
+startChristmasBackground();
 
 const gameConfigFormEl = document.getElementById(
     'game-config-form',

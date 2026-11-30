@@ -9,16 +9,16 @@ export class MemoryGame {
     private templateEl: HTMLTemplateElement;
     private pairsCount: number;
     private readonly cardSvgs: string[] = [
-        'emoji-angry-fill.svg',
-        'emoji-grin-fill.svg',
-        'emoji-laughing-fill.svg',
-        'emoji-smile-upside-down-fill.svg',
-        'emoji-sunglasses-fill.svg',
-        'heart-arrow.svg',
-        'heartbreak-fill.svg',
-        'peace-fill.svg',
-        'valentine.svg',
-        'valentine2.svg',
+        'christmas-tree.svg',
+        'christmas-gift.svg',
+        'christmas-bell.svg',
+        'christmas-bauble.svg',
+        'christmas-snowman.svg',
+        'christmas-snowflake.svg',
+        'christmas-star.svg',
+        'christmas-candle.svg',
+        'christmas-candy-cane.svg',
+        'christmas-gingerbread.svg',
     ];
     private locked = false;
     private tryCount: number = 0;
@@ -127,7 +127,7 @@ export class MemoryGame {
                         this.callbacks.onFinish(this.seconds, this.tryCount);
                     }
                 }
-            }, 2000);
+            }, 1000);
 
             this.tryCount++;
             this.callbacks.onTry(this.tryCount);
