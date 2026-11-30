@@ -1,9 +1,10 @@
+import {startAnimalBackground} from './animal-background';
 import {startChristmasBackground} from './christmas-background';
 import {startFoodBackground} from './food-background';
 import {startMonsterBackground} from './monster-background';
 import {startSpookyBackground} from './spooky-background';
 
-export type ThemeName = 'spooky' | 'christmas' | 'food' | 'monster';
+export type ThemeName = 'spooky' | 'christmas' | 'food' | 'monster' | 'animal';
 
 type Theme = {
     cardSvgs: string[];
@@ -21,6 +22,11 @@ const foodSvgs = svgNames('food', [
 const monsterSvgs = svgNames('monster', [
     'cyclops', 'horned', 'furry', 'three-eyes', 'octopus',
     'slime', 'winged', 'robotooth', 'worm', 'yeti',
+]);
+
+const animalSvgs = svgNames('animal', [
+    'cat', 'dog', 'panda', 'fox', 'frog',
+    'pig', 'elephant', 'penguin', 'rabbit', 'lion',
 ]);
 
 export const themes: Record<ThemeName, Theme> = {
@@ -45,6 +51,10 @@ export const themes: Record<ThemeName, Theme> = {
     monster: {
         cardSvgs: monsterSvgs,
         startBackground: () => startMonsterBackground(monsterSvgs),
+    },
+    animal: {
+        cardSvgs: animalSvgs,
+        startBackground: () => startAnimalBackground(animalSvgs),
     },
 };
 

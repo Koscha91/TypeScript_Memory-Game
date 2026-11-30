@@ -75,6 +75,27 @@
     }
 }
 
+/* Tier-Farben */
+:root[data-theme='animal'] {
+    --panel-bg: #fff6e0;
+    --panel-border: #a9743a;
+    --card-bg: #cdeafb;
+    --card-mark: #0b4f7d;
+    --card-selected: #e9f7d4;
+
+    /* Zähler und Zeit */
+    --bs-dark-rgb: 109, 67, 39;
+
+    .btn-primary {
+        --bs-btn-bg: #0b4f7d;
+        --bs-btn-border-color: #0b4f7d;
+        --bs-btn-hover-bg: #083c60;
+        --bs-btn-hover-border-color: #083c60;
+        --bs-btn-active-bg: #062c47;
+        --bs-btn-active-border-color: #062c47;
+    }
+}
+
 /* Gemeinsame Panel-Optik für Formular und Info-Leiste */
 #game-config-form,
 #game-info {
