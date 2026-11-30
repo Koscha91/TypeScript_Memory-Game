@@ -102,6 +102,33 @@
             <div id="game" class="d-none"></div>
         </div>
 
+        <dialog id="result-dialog" aria-labelledby="result-title">
+            <img id="result-image" src="data:," alt="" width="96" height="96" />
+            <h2 id="result-title">Gewonnen!</h2>
+            <p>Du hast alle Paare gefunden.</p>
+            <dl>
+                <div>
+                    <dt>Versuche</dt>
+                    <dd id="result-tries"></dd>
+                </div>
+                <div>
+                    <dt>Zeit</dt>
+                    <dd id="result-time"></dd>
+                </div>
+            </dl>
+            <div class="d-grid gap-2">
+                <button type="button" class="btn btn-primary" id="play-again" autofocus>
+                    Nochmal spielen
+                </button>
+                <button
+                    type="button"
+                    class="btn btn-outline-secondary"
+                    id="back-to-menu">
+                    Zurück zum Menü
+                </button>
+            </div>
+        </dialog>
+
         <script type="module" src="/src/main.ts"></script>
     </body>
 </html>

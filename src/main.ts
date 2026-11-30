@@ -60,6 +60,35 @@ function formatTime(totalSeconds: number): string {
     return `${minutes}:${String(seconds).padStart(2, '0')}`;
 }
 
+const resultDialogEl = document.getElementById(
+    'result-dialog',
+) as HTMLDialogElement;
+const resultImageEl = document.getElementById(
+    'result-image',
+) as HTMLImageElement;
+const resultTriesEl = document.getElementById('result-tries') as HTMLElement;
+const resultTimeEl = document.getElementById('result-time') as HTMLElement;
+
+function showResult(totalSeconds: number, tryCount: number): void {
+    const { cardSvgs } = themes[themeEl.value as ThemeName];
+    const svg = cardSvgs[Math.floor(Math.random() * cardSvgs.length)];
+
+    resultImageEl.src = '/assets/' + svg;
+    resultTriesEl.textContent = String(tryCount);
+    resultTimeEl.textContent = formatTime(totalSeconds);
+    resultDialogEl.showModal();
+}
+
+document.getElementById('play-again')!.addEventListener('click', () => {
+    resultDialogEl.close();
+    // Startet mit denselben Einstellungen neu
+    gameConfigFormEl.requestSubmit();
+});
+
+document.getElementById('back-to-menu')!.addEventListener('click', () => {
+    resultDialogEl.close();
+});
+
 gameConfigFormEl.addEventListener('submit', (event) => {
     event.preventDefault();
 
@@ -83,9 +112,7 @@ gameConfigFormEl.addEventListener('submit', (event) => {
                     onFinish: (totalSeconds, tryCount) => {
                         endGameConfigHandler();
 
-                        alert(
-                            `Gewonnen!!! ${tryCount} Versuche in ${formatTime(totalSeconds)}!`,
-                        );
+                        showResult(totalSeconds, tryCount);
                     },
                 },
             );
