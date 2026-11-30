@@ -270,3 +270,22 @@
         transform: scale(0.85);
     }
 }
+
+/* Kein seitliches Scrollen und kein Doppeltipp-Zoom auf Touchgeräten */
+html {
+    overflow-x: hidden;
+    overflow-x: clip;
+    touch-action: manipulation;
+}
+
+button,
+input,
+select,
+label {
+    touch-action: manipulation;
+}
+
+/* Safari: herauslaufende Figuren dürfen die Seite nicht verbreitern */
+.giant-figures {
+    contain: strict;
+}
