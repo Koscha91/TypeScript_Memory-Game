@@ -113,30 +113,59 @@
 }
 
 #game {
+    /* Spalten so gewählt, dass die Reihen möglichst voll sind */
     --game-columns: 4;
 
     &[data-pairs='3'] {
         --game-columns: 3;
     }
 
-    &[data-pairs='4'],
     &[data-pairs='5'],
-    &[data-pairs='6'] {
-        --game-columns: 4;
+    &[data-pairs='10'] {
+        --game-columns: 5;
+    }
+
+    &[data-pairs='9'],
+    &[data-pairs='11'],
+    &[data-pairs='12'],
+    &[data-pairs='15'] {
+        --game-columns: 6;
     }
 
     &[data-pairs='7'],
-    &[data-pairs='8'],
-    &[data-pairs='9'],
-    &[data-pairs='10'] {
-        --game-columns: 5;
+    &[data-pairs='13'],
+    &[data-pairs='14'],
+    &[data-pairs='17'] {
+        --game-columns: 7;
+    }
+
+    &[data-pairs='16'],
+    &[data-pairs='19'],
+    &[data-pairs='20'] {
+        --game-columns: 8;
+    }
+
+    &[data-pairs='18'] {
+        --game-columns: 9;
+    }
+
+    /* Auf Handys höchstens 4 Spalten, damit die Karten antippbar bleiben */
+    @media (max-width: 575px) {
+        &[data-pairs] {
+            --game-columns: 4;
+        }
+
+        &[data-pairs='3'] {
+            --game-columns: 3;
+        }
     }
 
     display: grid;
     grid-template-columns: repeat(var(--game-columns), 1fr);
     gap: 10px;
 
-    max-width: 600px;
+    /* Mehr Spalten machen das Spielfeld breiter statt die Karten kleiner */
+    max-width: max(600px, calc(var(--game-columns) * 110px + 40px));
     margin-inline: auto;
     padding: 20px;
     background-color: var(--panel-bg);
