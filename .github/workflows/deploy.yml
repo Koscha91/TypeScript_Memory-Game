@@ -26,6 +26,18 @@ jobs:
       - run: npm ci
       # Typprüfung und Build (siehe package.json)
       - run: npm run build
+      # Zusätzlich: KI-erweiterte Themen-Variante (Tag) unter /kinder-themes/
+      - uses: actions/checkout@v5
+        with:
+          ref: themes-ki-erweiterung
+          path: kinder-src
+      - name: Build Themen-Variante
+        working-directory: kinder-src
+        run: |
+          sed -i "s#'/assets/'#import.meta.env.BASE_URL + 'assets/'#g" src/*.ts
+          npm ci
+          npx tsc
+          npx vite build --base=/TypeScript_Memory-Game/kinder-themes/ --outDir ../dist/kinder-themes --emptyOutDir
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
