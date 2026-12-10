@@ -72,7 +72,7 @@ export class MemoryGame {
                 'button',
             ) as HTMLButtonElement;
 
-            importTemplate.querySelector('img')!.src = '/assets/' + svg;
+            importTemplate.querySelector('img')!.src = import.meta.env.BASE_URL + 'assets/' + svg;
 
             tileEl.addEventListener('click', () =>
                 this.handleTileClick(tileEl),
